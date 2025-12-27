@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Goat Work of Humanity</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --accent: #000000;
+  --button: #000000;
+  --button-text: #ffffff;
+  --border: #e5e5e5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+  font-size: 20px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+nav a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.hero {
+  padding: 80px 40px;
+  text-align: center;
+}
+
+.hero h2 {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 16px;
+  color: #555;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+  padding: 40px;
+}
+
+.product {
+  border: 1px solid var(--border);
+  padding: 15px;
+}
+
+.product img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+}
+
+.product h3 {
+  font-size: 16px;
+  margin: 10px 0 5px;
+}
+
+.product p {
+  margin: 0 0 10px;
+}
+
+select, input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border);
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: var(--button);
+  color: var(--button-text);
+  border: none;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.admin {
+  border-top: 1px solid var(--border);
+  padding: 40px;
+  background: #fafafa;
+}
+
+.admin h2 {
+  margin-bottom: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Goat Work of Humanity</h1>
+  <nav>
+    <a href="#">Shop</a>
+    <a href="#">Lookbook</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Designed With Purpose</h2>
+  <p>Limited streetwear drops by Goat Work of Humanity</p>
+</section>
+
+<section class="products" id="products"></section>
+
+<section class="admin">
+  <h2>Admin Panel (Local)</h2>
+  <input id="pname" placeholder="Product name">
+  <input id="pprice" placeholder="Price">
+  <input id="pimage" placeholder="Image URL">
+  <button onclick="addProduct()">Add Product</button>
+</section>
+
+<script>
+let products = [
+  {
+    name: "GWOH Black Tee",
+    price: 45,
+    image: "https://via.placeholder.com/600x800"
+  }
+];
+
+function render() {
+  const el = document.getElementById("products");
+  el.innerHTML = "";
+  products.forEach(p => {
+    el.innerHTML += `
+      <div class="product">
+        <img src="${p.image}">
+        <h3>${p.name}</h3>
+        <p>$${p.price}</p>
+        <select>
+          <option>Small</option>
+          <option>Medium</option>
+          <option>Large</option>
+          <option>XL</option>
+        </select>
+        <button onclick="pay()">Pay with Cash App</button>
+      </div>
+    `;
+  });
+}
+
+function pay() {
+  window.location.href = "https://cash.app/$givememoneyeveryday";
+}
+
+function addProduct() {
+  products.push({
+    name: document.getElementById("pname").value,
+    price: document.getElementById("pprice").value,
+    image: document.getElementById("pimage").value
+  });
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
